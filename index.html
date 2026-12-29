@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080d25" />
+  <title>Happy New Year 2027 ❤️</title>
+  <style>
+    :root { --gold:#f7d98b; --ink:#080d25; --muted:#c8cce2; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body {
+      margin:0; color:#fff; font-family: Georgia, "Times New Roman", serif;
+      background: radial-gradient(ellipse at 50% 0%, #24336d 0%, #10183d 38%, #070b20 78%);
+      min-height:100vh; overflow-x:hidden;
+    }
+    #sky { position:fixed; inset:0; width:100%; height:100%; z-index:0; pointer-events:none; }
+    .page { position:relative; z-index:1; }
+    .hero {
+      min-height:100svh; display:flex; flex-direction:column; align-items:center; justify-content:center;
+      text-align:center; padding:70px 22px 55px; position:relative;
+    }
+    .eyebrow { color:var(--gold); letter-spacing:.32em; text-transform:uppercase; font:600 11px Arial,sans-serif; }
+    h1 { font-size:clamp(3.4rem,12vw,8.7rem); line-height:.9; margin:22px 0 16px; font-weight:500;
+      color:#fff4cf; text-shadow:0 0 28px #f6d78b55, 0 5px 30px #0008; }
+    h1 span { display:block; color:var(--gold); font-size:.55em; letter-spacing:.13em; margin-top:17px; }
+    .hero p { color:#d9def7; max-width:620px; line-height:1.8; font-size:clamp(1rem,2.5vw,1.2rem); }
+    .gold-line { width:90px; height:1px; background:linear-gradient(90deg,transparent,var(--gold),transparent); margin:20px auto; }
+    button {
+      border:1px solid #f7d98b99; color:#fff5d7; background:#ffffff12; border-radius:999px;
+      padding:14px 23px; font:600 12px Arial,sans-serif; letter-spacing:.12em; text-transform:uppercase;
+      cursor:pointer; transition:.25s; backdrop-filter:blur(8px);
+    }
+    button:hover { background:#f7d98b22; transform:translateY(-2px); }
+    .actions { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:24px; }
+    .section { max-width:1000px; margin:auto; padding:90px 22px; text-align:center; }
+    .section h2 { color:var(--gold); font-size:clamp(2rem,6vw,3.4rem); font-weight:500; margin:0 0 18px; }
+    .message {
+      max-width:760px; margin:25px auto 0; padding:clamp(24px,5vw,48px);
+      border:1px solid #f7d98b45; border-radius:24px; background:linear-gradient(135deg,#ffffff0d,#ffffff04);
+      box-shadow:0 20px 80px #0003; line-height:2; color:#e7e9f8; font-size:clamp(1.05rem,2.4vw,1.25rem);
+    }
+    .message strong { color:#ffe6a6; font-weight:500; }
+    .gallery { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:34px; }
+    .photo {
+      min-height:210px; aspect-ratio:4/5; border-radius:18px; overflow:hidden; border:1px solid #f7d98b55;
+      background:linear-gradient(145deg,#1d2a59,#111831); position:relative;
+    }
+    .photo img { width:100%; height:100%; object-fit:cover; display:block; }
+    .photo .placeholder { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:9px; color:#d6d9ee; font:12px Arial,sans-serif; letter-spacing:.08em; }
+    .photo .placeholder b { font-size:30px; color:var(--gold); font-weight:400; }
+    .closing { padding-bottom:110px; }
+    .closing .big-heart { font-size:42px; color:#f4c9d4; display:block; margin:18px; animation:pulse 1.8s infinite; }
+    footer { text-align:center; padding:25px; color:#9ca6cb; font:11px Arial,sans-serif; letter-spacing:.12em; }
+    .hint { font:12px Arial,sans-serif; color:#aeb6d8; margin-top:18px; }
+    @keyframes pulse { 50% { transform:scale(1.13); text-shadow:0 0 24px #ff9bb8; } }
+    @media(max-width:650px) { .gallery { grid-template-columns:1fr 1fr; } .photo:last-child { display:none; } }
+  </style>
+</head>
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <main class="page">
+    <section class="hero">
+      <div class="eyebrow">A little wish, from my heart to yours</div>
+      <h1>Happy New<span>Year 2027</span></h1>
+      <div class="gold-line"></div>
+      <p>To the people who make every year feel warmer, every memory brighter, and every home feel like home.</p>
+      <div class="actions">
+        <button id="openBtn">Open your surprise ✨</button>
+        <button id="musicBtn" aria-pressed="false">♫ Play soft music</button>
+      </div>
+      <div class="hint">Tip: tap “Play soft music” to begin the gentle original melody.</div>
+    </section>
+
+    <section class="section" id="surprise">
+      <div class="eyebrow">For my favourite people</div>
+      <h2>A wish for our family</h2>
+      <div class="message">
+        As we welcome 2027, I just want to say how grateful I am to have you all in my life.
+        Thank you for the love, the laughter, the little moments, the support, and even the silly
+        memories that become our favourite stories. <strong>You are my safe place and my biggest blessing.</strong>
+        <br><br>
+        May this year bring our family good health, peace, endless smiles, new adventures, and
+        countless reasons to celebrate together. Whatever the year brings, I hope we keep standing
+        by one another, making memories, and choosing love every single day.
+        <br><br>
+        I may not say it every day, but I love you all more than words can explain.
+        <strong>Here's to another year of us. Happy New Year! ❤️</strong>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="eyebrow">Little moments, forever memories</div>
+      <h2>Our beautiful memories</h2>
+      <p style="color:#c8cce2;line-height:1.8">Thank you so much for being my family . I am so lucky to have you as my family.</p>
+      <div class="gallery">
+        <div class="photo"><img src="photos/family-1.jpg" alt="Family memory 1" onerror="this.style.display='none'"><div class="placeholder"></div></div>
+        <div class="photo"><img src="photos/family-2.jpg" alt="Family memory 2" onerror="this.style.display='none'"><div class="placeholder"></div></div>
+        <div class="photo"><img src="photos/family-3.jpg" alt="Family memory 3" onerror="this.style.display='none'"><div class="placeholder"></div></div>
+      </div>
+      
+    </section>
+
+    <section class="section closing">
+      <div class="gold-line"></div>
+      <div class="eyebrow">One last thing</div>
+      <span class="big-heart">♡</span>
+      <h2>My favourite place is with you.</h2>
+      <p style="color:#d9def7;line-height:1.8">No matter where life takes us, may we always find our way back to each other.</p>
+      <div class="gold-line"></div>
+      <p style="color:var(--gold)">With all my love, always. ❤️</p>
+    </section>
+    <footer>MADE WITH LOVE · NEW YEAR 2027</footer>
+  </main>
+
+  <script>
+    // Starfield and original canvas fireworks — no external libraries.
+    const canvas = document.getElementById('sky'), ctx = canvas.getContext('2d');
+    let w, h, stars = [], sparks = [], rockets = [];
+    function resize() {
+      w = canvas.width = innerWidth * devicePixelRatio;
+      h = canvas.height = innerHeight * devicePixelRatio;
+      canvas.style.width = innerWidth + 'px'; canvas.style.height = innerHeight + 'px';
+      ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+      stars = Array.from({length: Math.floor(innerWidth/5)}, () => ({
+        x:Math.random()*innerWidth, y:Math.random()*innerHeight, r:Math.random()*1.3+.2,
+        a:Math.random(), speed:Math.random()*.012+.003
+      }));
+    }
+    addEventListener('resize', resize); resize();
+    function launch() {
+      rockets.push({x:Math.random()*innerWidth, y:innerHeight+5, tx:Math.random()*innerWidth, ty:innerHeight*(.18+Math.random()*.42), v:3+Math.random()*2});
+    }
+    function burst(x,y) {
+      const colors=['#ffe7a3','#9ecbff','#f6b8d0','#ffffff','#b9b7ff'];
+      for(let i=0;i<75;i++){ const a=Math.random()*Math.PI*2, s=Math.random()*3.7+1;
+        sparks.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:55+Math.random()*25,max:80,c:colors[Math.floor(Math.random()*colors.length)]}); }
+    }
+    function animate() {
+      ctx.clearRect(0,0,innerWidth,innerHeight);
+      stars.forEach(s=>{ s.a+=s.speed; ctx.globalAlpha=.35+Math.abs(Math.sin(s.a))*.6; ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,Math.PI*2); ctx.fill(); });
+      ctx.globalAlpha=1;
+      if(Math.random()<.025) launch();
+      rockets.forEach((r,i)=>{ const dx=r.tx-r.x,dy=r.ty-r.y,d=Math.hypot(dx,dy); if(d<r.v*2){burst(r.x,r.y);rockets.splice(i,1);} else {r.x+=dx/d*r.v;r.y+=dy/d*r.v;ctx.fillStyle='#ffe6a6';ctx.fillRect(r.x,r.y,2,5);} });
+      sparks.forEach((p,i)=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.025;p.vx*=.99;p.life--;ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=p.c;ctx.fillRect(p.x,p.y,2,2);if(p.life<=0)sparks.splice(i,1);});
+      ctx.globalAlpha=1; requestAnimationFrame(animate);
+    }
+    animate();
+    document.getElementById('openBtn').addEventListener('click',()=> {
+      document.getElementById('surprise').scrollIntoView({behavior:'smooth'});
+      for(let i=0;i<4;i++) setTimeout(launch,i*220);
+    });
+
+    // Gentle original synthesized ambient notes. Audio starts only after a user tap.
+    let audioCtx=null, playing=false, timer=null, noteIndex=0;
+    const notes=[261.63,329.63,392.00,329.63,293.66,349.23,440.00,349.23];
+    function playNote() {
+      if(!playing || !audioCtx) return;
+      const osc=audioCtx.createOscillator(), gain=audioCtx.createGain();
+      const now=audioCtx.currentTime;
+      osc.type='sine'; osc.frequency.value=notes[noteIndex%notes.length];
+      gain.gain.setValueAtTime(0,now); gain.gain.linearRampToValueAtTime(.045,now+.35);
+      gain.gain.exponentialRampToValueAtTime(.001,now+2.1);
+      osc.connect(gain); gain.connect(audioCtx.destination); osc.start(now); osc.stop(now+2.2);
+      noteIndex++; timer=setTimeout(playNote,850);
+    }
+    document.getElementById('musicBtn').addEventListener('click', async function(){
+      if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+      if(audioCtx.state==='suspended') await audioCtx.resume();
+      playing=!playing; this.textContent=playing?'♫ Pause music':'♫ Play soft music'; this.setAttribute('aria-pressed',String(playing));
+      if(playing) playNote(); else clearTimeout(timer);
+    });
+  </script>
+</body>
+</html>
